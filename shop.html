@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ARTLYRA | Shop</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#fdfbfb,#ebedee);
+    color:#222;
+}
+
+/* NAVBAR */
+.navbar{
+    position:fixed;
+    top:20px;
+    left:50%;
+    transform:translateX(-50%);
+    display:flex;
+    gap:35px;
+    padding:14px 40px;
+    background:rgba(255,255,255,0.7);
+    backdrop-filter:blur(15px);
+    border-radius:50px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.08);
+    z-index:100;
+}
+
+.navbar a{
+    text-decoration:none;
+    color:#333;
+    font-weight:500;
+    transition:0.3s;
+}
+
+.navbar a:hover{
+    color:#e91e63;
+}
+
+/* HEADER */
+.header{
+    padding-top:120px;
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.header h1{
+    font-family:'Playfair Display',serif;
+    font-size:40px;
+}
+
+.header p{
+    margin-top:8px;
+    color:#666;
+}
+
+/* PRODUCT GRID */
+.shop-grid{
+    max-width:1100px;
+    margin:0 auto 60px;
+    padding:0 20px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:35px;
+}
+
+.product{
+    background:white;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 12px 25px rgba(0,0,0,0.12);
+    transition:0.4s;
+}
+
+.product:hover{
+    transform:translateY(-8px);
+}
+
+.product img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+}
+
+.product-info{
+    padding:18px;
+}
+
+.product-info h3{
+    font-size:18px;
+    margin-bottom:8px;
+}
+
+.price{
+    color:#e91e63;
+    font-weight:600;
+    margin-bottom:12px;
+}
+
+.product-info button{
+    width:100%;
+    padding:10px;
+    border:none;
+    border-radius:25px;
+    background:linear-gradient(90deg,#ff4081,#7c4dff);
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.product-info button:hover{
+    opacity:0.85;
+}
+.product-info button{
+    width:100%;
+    padding:10px;
+    border:none;
+    border-radius:25px;
+    background:linear-gradient(90deg,#ff4081,#7c4dff);
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+    margin-bottom:10px;   /* 👈 Adds space between buttons */
+}
+
+.product-info button:last-child{
+    margin-bottom:0;      /* Removes extra space after last button */
+}
+/* RESPONSIVE */
+@media(max-width:900px){
+    .shop-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:600px){
+    .shop-grid{
+        grid-template-columns:1fr;
+    }
+}
+/* ================= RESPONSIVE IMPROVEMENTS ================= */
+
+/* Tablet */
+@media(max-width:900px){
+
+    .navbar{
+        gap:20px;
+        padding:12px 25px;
+    }
+
+    .header h1{
+        font-size:30px;
+    }
+
+    .product img{
+        height:240px;
+    }
+}
+
+/* Mobile */
+@media(max-width:600px){
+
+    body{
+        padding:0 10px;
+    }
+
+    .navbar{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:15px;
+        padding:10px 20px;
+        font-size:14px;
+    }
+
+    .header{
+        padding-top:110px;
+        margin-bottom:30px;
+    }
+
+    .header h1{
+        font-size:24px;
+    }
+
+    .header p{
+        font-size:14px;
+    }
+
+    .shop-grid{
+        gap:20px;
+    }
+
+    .product img{
+        height:200px;
+    }
+
+    .product-info h3{
+        font-size:16px;
+    }
+
+    .price{
+        font-size:15px;
+    }
+
+    .product-info button{
+        padding:9px;
+        font-size:14px;
+    }
+}
+
+/* Small Phones */
+@media(max-width:400px){
+
+    .header h1{
+        font-size:20px;
+    }
+
+    .product img{
+        height:180px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <a href="index.html">Home</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="#">Shop</a>
+    <a href="contact.html">Contact</a>
+    <a href="#" onclick="viewCart()">Cart 🛒 (<span id="cart-count">0</span>)</a>
+</div>
+
+<div class="header">
+    <h1>Shop ARTLYRA Originals</h1>
+    <p>Own a piece of emotion crafted with passion.</p>
+</div>
+
+<div class="shop-grid">
+
+    <div class="product">
+        <img src="p1.jpg">
+        <div class="product-info">
+            <h3>Sunset Soul</h3>
+            <div class="price">₹199</div>
+            <button onclick="addToCart('Sunset Soul',199)">Add to Cart</button><br>
+            <button onclick="buyNow('Sunset Soul',199)">Buy Now</button>
+        </div>
+    </div>
+
+    <div class="product">
+        <img src="p2.jpg">
+        <div class="product-info">
+            <h3>Plain Land</h3>
+            <div class="price">₹99</div>
+            <button onclick="addToCart('Plain Land',99)">Add to Cart</button><br>
+            <button onclick="buyNow('Sunset Soul',199)">Buy Now</button>
+        </div>
+    </div>
+
+    <div class="product">
+        <img src="p3.jpg">
+        <div class="product-info">
+            <h3>A Dream</h3>
+            <div class="price">₹99</div>
+            <button onclick="addToCart('A Dream',99)">Add to Cart</button><br>
+            <button onclick="buyNow('Sunset Soul',199)">Buy Now</button>
+        </div>
+    </div>
+
+    <div class="product">
+        <img src="p4.jpg">
+        <div class="product-info">
+            <h3>The Penguin</h3>
+            <div class="price">₹99</div>
+            <button onclick="addToCart('The Penguin',99)">Add to Cart</button><br>
+            <button onclick="buyNow('Sunset Soul',199)">Buy Now</button>
+        </div>
+    </div>
+
+    <div class="product">
+        <img src="p5.jpg">
+        <div class="product-info">
+            <h3>The Light House</h3>
+            <div class="price">₹99</div>
+            <button onclick="addToCart('The Light House',99)">Add to Cart</button><br>
+            <button onclick="buyNow('Sunset Soul',199)">Buy Now</button>
+        </div>
+    </div>
+
+    <div class="product">
+        <img src="p6.jpg">
+        <div class="product-info">
+            <h3>Beach Vibe</h3>
+            <div class="price">₹199</div>
+            <button onclick="addToCart('Beach Vibe',199)">Add to Cart</button><br>
+            <button onclick="buyNow('Sunset Soul',199)">Buy Now</button>
+            
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("artlyraCart")) || [];
+
+updateCartCount();
+
+function addToCart(name, price) {
+    cart.push({ name, price });
+    localStorage.setItem("artlyraCart", JSON.stringify(cart));
+    updateCartCount();
+    alert(name + " added to cart 🛒");
+}
+
+function updateCartCount() {
+    document.getElementById("cart-count").innerText = cart.length;
+}
+
+function viewCart(){
+    if(cart.length === 0){
+        alert("Your cart is empty 🛒");
+        return;
+    }
+
+    let message = "🛒 Your Cart:\n\n";
+    let total = 0;
+
+    cart.forEach((item, index) => {
+        message += (index+1) + ". " + item.name + " - ₹" + item.price + "\n";
+        total += item.price;
+    });
+
+    message += "\nTotal: ₹" + total;
+    message += "\n\nClick OK to clear cart.";
+
+    if(confirm(message)){
+        cart = [];
+        localStorage.removeItem("artlyraCart");
+        updateCartCount();
+    }
+}
+function buyNow(name, price) {
+    let email = prompt("Enter your email to confirm purchase:");
+
+    if(!email) {
+        alert("Email is required to proceed.");
+        return;
+    }
+
+    document.getElementById("productName").value = name;
+    document.getElementById("productPrice").value = "₹" + price;
+    document.getElementById("buyerEmail").value = email;
+
+    document.getElementById("buyForm").submit();
+
+    alert("Order placed successfully 🎨✨ You will be contacted soon!");
+}
+</script>
+<form id="buyForm" action="https://formspree.io/f/xjgenpjq" method="POST" style="display:none;">
+    <input type="hidden" name="Product Name" id="productName">
+    <input type="hidden" name="Price" id="productPrice">
+    <input type="hidden" name="Buyer Email" id="buyerEmail">
+</form>
+</body>
+</html>
